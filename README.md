@@ -44,6 +44,10 @@ On the map page, touch the map for a wider or closer view, and touch a person fo
 - Tested in an emulator and by a script that follows the guide. The story has not been played from start to end yet.
 - After a fresh start, a slot that was saved in a battle shows no faces, items or map until that battle ends.
 
+## Report a bug
+
+Open a [bug report](../../issues/new?template=bug_report.yml) with your 3DS model, the app version, `/3ds/LunarSilverStar/log.txt` and a photo of the screen.
+
 ## Build
 
 You need devkitARM with libctru, citro2d and citro3d, and `bannertool` and `makerom` in the PATH.
@@ -61,7 +65,7 @@ The story steps are in `games/lunar/guide/goals.txt`; `gen_guide.py` turns them 
 
 ## Credits and licences
 
-This project is MIT (see LICENSE); the parts below keep their own licences, and the game's art belongs to its owners.
+This project is MIT (see LICENSE); the parts below keep their own licences (texts in [licenses](licenses)), and the game's art belongs to its owners.
 
 - 3DS port and testing: [MercuryUwU](https://github.com/MercuryUwU)
 - [Musashi](https://github.com/kstenerud/Musashi) by Karl Stenerud (68000), `musashi/`
