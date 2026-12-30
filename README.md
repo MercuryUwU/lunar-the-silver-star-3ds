@@ -19,7 +19,7 @@ It reads your own disc from the SD card. **No game data and no BIOS is in this r
 
 ## Install
 
-1. Download the zip from **Releases**. Install `LunarSilverStar.cia` with FBI, or copy `LunarSilverStar.3dsx` to
+1. **[Download LunarSilverStar-3DS-v1.0.zip](https://github.com/MercuryUwU/lunar-the-silver-star-3ds/releases/download/v1.0/LunarSilverStar-3DS-v1.0.zip)** and unzip it. Install `LunarSilverStar.cia` with FBI, or copy `LunarSilverStar.3dsx` to
    `/3ds/LunarSilverStar/` for the Homebrew Launcher.
 2. Copy the `.cue` and all `.bin` files of your own disc (US version, unpacked, about 500 MB) to `/3ds/LunarSilverStar/`
    on the SD card.
