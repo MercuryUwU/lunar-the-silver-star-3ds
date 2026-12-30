@@ -86,7 +86,6 @@ static void menu_draw(void) {
     ui_background();
     ui_text(ui_text_w(&font_18, GAME_TITLE) < 205 ? &font_18 : &font_14, 8, ui_text_w(&font_18, GAME_TITLE) < 205 ? 3 : 6, GAME_TITLE, RGB(255, 214, 60));
     if (U.battery >= 0) { snprintf(s, sizeof s, "v" GAME_VERSION "  bat %d/5%s", U.battery, U.charging ? " +" : ""); ui_text_r(&font_11, 312, 9, s, UI_GREY); }
-#define BT(i, r, g, b, f, l) ui_button(btn[i].x, btn[i].y, btn[i].w, btn[i].h, r, g, b, f, l, U.pressed == i)
 #define KT(i, k, f, l) key(btn[i].x, btn[i].y, btn[i].w, btn[i].h, k, f, l, U.pressed == i)
     KT(B_SAVE, 80, &font_18, "Save");
     KT(B_LOAD, 80, &font_18, "Load");
@@ -99,7 +98,7 @@ static void menu_draw(void) {
     if (!UI_RPG) KT(B_SIZE, 60, &font_14, s);
     snprintf(s, sizeof s, "Speed: %dx", U.speed);
     if (UI_RPG) key(8, 132, 304, 44, 60, &font_14, size_line, U.pressed == B_SIZE);
-    else if (U.speed > 1) BT(B_SPEED, 190, 70, 60, &font_14, s); else KT(B_SPEED, KEY_OFF, &font_14, s);
+    else KT(B_SPEED, U.speed > 1 ? KEY_ON : KEY_OFF, &font_14, s);
     ui_text_c(&font_11, 160, 188, U.status[0] ? U.status : GAME_HINT, U.status[0] ? RGB(150, 255, 170) : UI_GREY);
 }
 static int tabs(void) { return info_pages + 1; }
@@ -111,7 +110,7 @@ static void rpg_tabs(void) {
         if (i == U.page) key(i * w + 2, 209, w - 4, 29, KEY_ON, &font_14, l, 0); else key(i * w + 2, 209, w - 4, 29, KEY_OFF, &font_14, l, U.pressed == B_TAB + i);
     }
     snprintf(s, sizeof s, "%dx", U.speed);
-    if (U.speed > 1) ui_button((n - 1) * w + 2, 209, w - 4, 29, 190, 70, 60, &font_14, s, 0); else ui_button((n - 1) * w + 2, 209, w - 4, 29, 60, 100, 70, &font_14, s, 0);
+    key((n - 1) * w + 2, 209, w - 4, 29, U.speed > 1 ? KEY_ON : KEY_OFF, &font_14, s, 0);
 }
 void ui_draw(void) {
     if (U.page < info_pages) info_draw(U.page); else menu_draw();

@@ -11,7 +11,7 @@ mkdir -p $O/obj; rm -f $O/obj/main_3ds.o $O/obj/ui.o $O/obj/info*.o $O/obj/norec
 ARCH="-march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft"
 CF="${OPT:--O2} $ARCH -mword-relocations -ffunction-sections -fdata-sections -fno-strict-aliasing -D_GNU_SOURCE -D__3DS__ -Imusashi -Iruntime -Iext/ymfm -I$G -I$DEVKITPRO/libctru/include -I$OPENDSP/include $EXTRA"
 SUB="-DM68K_SUB -include m68k_sub_names.h"
-new=$(find runtime musashi -name '*.h' -printf '%T@ %p\n' | sort -n | tail -1 | cut -d' ' -f2)
+new=$(find runtime musashi $G -name '*.h' -printf '%T@ %p\n' | sort -n | tail -1 | cut -d' ' -f2)
 job() { local o=$O/obj/$1.o s=$2; shift 2; [ $o -nt $s ] && [ $o -nt $new ] || echo "$* -c $s -o $o"; }
 {
 for f in m68kcpu m68kops; do job $f musashi/$f.c -w; job sub_$f musashi/$f.c -w $SUB; done
